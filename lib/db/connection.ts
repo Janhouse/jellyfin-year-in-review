@@ -97,7 +97,10 @@ export function initializeDatabases(): void {
 		// Set up cron job for periodic refresh
 		if (DB_REFRESH_CRON) {
 			console.log(`[DB] Setting up refresh cron: ${DB_REFRESH_CRON}`);
-			refreshJob = new CronJob(DB_REFRESH_CRON, refreshDatabases);
+			refreshJob = CronJob.from({
+				cronTime: DB_REFRESH_CRON,
+				onTick: refreshDatabases,
+			});
 			refreshJob.start();
 		} else {
 			console.log("[DB] Periodic refresh disabled (DB_REFRESH_CRON not set)");
